@@ -24,11 +24,19 @@ export const useFormat = () => {
 
     const formatQuantity = (scaled: number) => formatScaled(scaled, QUANTITY_DECIMALS);
 
+    /** Ratio → "+12,3 %" (one decimal, signed). */
+    const formatPercent = (ratio: number) => new Intl.NumberFormat('fr-FR', {
+        style: 'percent',
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+        signDisplay: 'exceptZero',
+    }).format(ratio);
+
     /** 'YYYY-MM-DD' → e.g. "26 sept. 2026" (no timezone shift). */
     const formatDate = (
         date: string,
         options: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' },
     ) => new Date(`${date}T12:00:00Z`).toLocaleDateString('fr-FR', { ...options, timeZone: 'UTC' });
 
-    return { formatMoney, formatUnitPrice, formatQuantity, formatDate };
+    return { formatMoney, formatUnitPrice, formatQuantity, formatPercent, formatDate };
 };

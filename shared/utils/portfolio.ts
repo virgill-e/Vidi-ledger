@@ -72,6 +72,10 @@ export interface Position {
     rewards: number;
     /** Units paid as fees (unstaking…), scaled. */
     fees: number;
+    /** Date units were first added (buy or reward); null if never. */
+    openedOn: string | null;
+    /** Date the holding last went down to zero; null while units are held. */
+    closedOn: string | null;
 }
 
 /** Trades in the order they happened: by date, then by insertion (id). */
@@ -131,9 +135,15 @@ export const computePosition = (trades: Trade[]): Position => {
     let dividends = 0;
     let rewards = 0;
     let fees = 0;
+    let openedOn: string | null = null;
+    let closedOn: string | null = null;
 
     for (const t of sortTrades(trades)) {
         const q = t.quantity ?? 0;
+        if (addsUnits(t.type)) {
+            openedOn ??= t.date;
+            closedOn = null;
+        }
         if (t.type === 'buy') {
             quantity += q;
             cost += t.amount;
@@ -159,6 +169,7 @@ export const computePosition = (trades: Trade[]): Position => {
         } else {
             dividends += t.amount;
         }
+        if (removesUnits(t.type) && quantity <= 0) closedOn = t.date;
     }
 
     if (quantity <= 0) {
@@ -175,5 +186,17 @@ export const computePosition = (trades: Trade[]): Position => {
         dividends,
         rewards,
         fees,
+        openedOn,
+        closedOn: quantity > 0 ? null : closedOn,
     };
+};
+
+/**
+ * What a position brought in: realized gain plus dividends, and that result
+ * over the total bought (null when nothing was bought, e.g. an airdrop).
+ * Meant for closed positions, where everything bought has been sold.
+ */
+export const realizedReturn = (p: Pick<Position, 'realizedPnL' | 'dividends' | 'invested'>) => {
+    const result = p.realizedPnL + p.dividends;
+    return { result, rate: p.invested > 0 ? result / p.invested : null };
 };

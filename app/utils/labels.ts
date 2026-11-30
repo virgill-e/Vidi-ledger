@@ -38,3 +38,20 @@ export const apiErrorMessage = (err: any, fallback: string): string => {
     const message = err?.data?.statusMessage;
     return (message && API_ERRORS[message]) || message || fallback;
 };
+
+/**
+ * Time between two 'YYYY-MM-DD' dates in calendar units: "12 jours", "8 mois",
+ * "1 an et 3 mois", "moins d'un jour".
+ */
+export const durationLabel = (from: string, to: string): string => {
+    const [y1, m1, d1] = from.split('-').map(Number) as [number, number, number];
+    const [y2, m2, d2] = to.split('-').map(Number) as [number, number, number];
+    const months = (y2 - y1) * 12 + (m2 - m1) - (d2 < d1 ? 1 : 0);
+    if (months < 1) {
+        const days = Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86_400_000);
+        return days < 1 ? "moins d'un jour" : `${days} jour${days > 1 ? 's' : ''}`;
+    }
+    const years = Math.floor(months / 12);
+    const rest = months % 12;
+    return [years ? `${years} an${years > 1 ? 's' : ''}` : '', rest ? `${rest} mois` : ''].filter(Boolean).join(' et ');
+};

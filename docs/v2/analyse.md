@@ -118,6 +118,7 @@ Disponible(début − 1) = 0
 
 ### 2.6 Investissements
 - **Vue portefeuille**, par actif : quantité détenue, PRU, prix de revient, plus-value réalisée, dividendes, parts reçues en récompenses et payées en frais. Totaux.
+- **Position clôturée** (plus aucune part) : **résultat** = plus-value réalisée + dividendes, **performance** = résultat ÷ total acheté (performance simple, non annualisée), et durée de détention (du premier achat ou de la première récompense à la date où la quantité est revenue à zéro). Pas de performance sans achat (ex. airdrop revendu). Si la position a été clôturée puis rouverte, elle redevient une position ouverte.
 - **Vue actif** : points d'achat et de vente dans le temps (prix unitaire de chaque opération), ligne du PRU, liste des opérations.
 - Calculs : PRU au coût moyen pondéré (même méthode que la V1), frais inclus dans le coût (ils ne sont pas suivis à part : le montant saisi les contient). Plus-value réalisée d'une vente = produit net − PRU × quantité vendue. Une récompense entre à **coût zéro** : le prix de revient ne change pas, le PRU baisse. Des frais en parts sortent **sans valeur** : le coût reste sur les parts restantes, le PRU monte (comme les frais d'achat inclus dans le montant) ; s'ils prennent les dernières parts, le coût restant devient une perte réalisée.
 

@@ -14,6 +14,15 @@
       </p>
 
       <div class="bg-surface rounded-2xl p-4 grid grid-cols-2 gap-4">
+        <template v-if="closed">
+          <MetricCell label="Résultat" :value="formatMoney(closed.result, { signed: true })" :tone="closed.result" hint="plus-value + dividendes" />
+          <MetricCell
+            label="Performance"
+            :value="closed.rate !== null ? formatPercent(closed.rate) : '—'"
+            :tone="closed.result"
+            :hint="p.openedOn && p.closedOn ? `détenue ${durationLabel(p.openedOn, p.closedOn)}` : undefined"
+          />
+        </template>
         <MetricCell label="Quantité" :value="formatQuantity(p.quantity)" />
         <MetricCell label="PRU" :value="p.averageCost !== null ? formatUnitPrice(p.averageCost) : '—'" />
         <MetricCell label="Prix de revient" :value="formatMoney(p.costBasis)" />
@@ -64,7 +73,7 @@
 definePageMeta({ layout: 'sheet', middleware: 'wallet' });
 
 const route = useRoute();
-const { formatMoney, formatUnitPrice, formatQuantity, formatDate } = useFormat();
+const { formatMoney, formatUnitPrice, formatQuantity, formatPercent, formatDate } = useFormat();
 const { categories, ensureLoaded } = useCategories();
 
 const id = Number(route.params.id);
@@ -76,6 +85,8 @@ if (!initial) throw createError({ statusCode: 404, statusMessage: 'Asset not fou
 
 const detail = initial;
 const p = detail.position;
+// A closed position: result with dividends, over what was bought.
+const closed = p.quantity === 0 && p.closedOn ? realizedReturn(p) : null;
 const buyCategory = computed(() => categories.value?.find((c) => c.isInvestment && c.kind === 'expense' && !c.archivedAt));
 const incomeCategory = computed(() => categories.value?.find((c) => c.isInvestment && c.kind === 'income' && !c.archivedAt));
 

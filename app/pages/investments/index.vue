@@ -36,8 +36,14 @@
 
         <UiGroup v-if="closed.length" title="Positions clôturées">
           <NuxtLink v-for="a in closed" :key="a.id" :to="`/investments/${a.id}`" class="flex items-center gap-3 px-4 py-3 hover:bg-surface-muted/60">
-            <span class="grow min-w-0 truncate">{{ a.name }}</span>
-            <span :class="['tabular-nums', toneClass(a.position.realizedPnL)]">{{ formatMoney(a.position.realizedPnL, { signed: true }) }}</span>
+            <span class="grow min-w-0">
+              <span class="block truncate">{{ a.name }}</span>
+              <span class="block text-[13px] text-ink-muted">{{ closedDetail(a) }}</span>
+            </span>
+            <span :class="['text-right shrink-0 tabular-nums', toneClass(a.result.result)]">
+              <span class="block font-medium">{{ formatMoney(a.result.result, { signed: true }) }}</span>
+              <span v-if="a.result.rate !== null" class="block text-[13px]">{{ formatPercent(a.result.rate) }}</span>
+            </span>
           </NuxtLink>
         </UiGroup>
       </template>
@@ -48,13 +54,18 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'sheet', middleware: 'wallet' });
 
-const { formatMoney, formatUnitPrice, formatQuantity } = useFormat();
+const { formatMoney, formatUnitPrice, formatQuantity, formatPercent } = useFormat();
 const { categories, ensureLoaded } = useCategories();
 const [assets] = await Promise.all([useRequestFetch()<AssetSummary[]>('/api/assets'), ensureLoaded()]);
 const buyCategory = computed(() => categories.value?.find((c) => c.isInvestment && c.kind === 'expense' && !c.archivedAt));
 
 const open = computed(() => assets.filter((a) => a.position.quantity > 0));
-const closed = computed(() => assets.filter((a) => a.position.quantity === 0));
+// Closed positions show what they brought in, dividends included, and its share of what was bought.
+const closed = computed(() => assets.filter((a) => a.position.quantity === 0).map((a) => ({ ...a, result: realizedReturn(a.position) })));
+const closedDetail = (a: AssetSummary) => [
+  a.position.openedOn && a.position.closedOn ? `Détenue ${durationLabel(a.position.openedOn, a.position.closedOn)}` : null,
+  a.position.dividends ? `dont ${formatMoney(a.position.dividends)} de dividendes` : null,
+].filter(Boolean).join(' · ');
 const totals = computed(() => ({
   cost: open.value.reduce((s, a) => s + a.position.costBasis, 0),
   realized: assets.reduce((s, a) => s + a.position.realizedPnL, 0),

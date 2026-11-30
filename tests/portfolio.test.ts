@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
-    QUANTITY_SCALE, averageCostHistory, computePosition, firstOversell, formatScaled, parseScaled, tradeUnitPrice, type Trade,
+    QUANTITY_SCALE, averageCostHistory, computePosition, firstOversell, formatScaled, parseScaled, realizedReturn, tradeUnitPrice, type Trade,
 } from '../shared/utils/portfolio';
+import { durationLabel } from '../app/utils/labels';
 
 let nextId = 1;
 const t = (type: Trade['type'], date: string, amount: number, units: number | null): Trade =>
@@ -141,5 +142,40 @@ describe('fees paid in units (unstaking): units taken without cash', () => {
         expect(tradeUnitPrice(fee())).toBeNull();
         const history = averageCostHistory([bought(), fee()]);
         expect(history[1]!.averageCost!).toBeGreaterThan(history[0]!.averageCost!);
+    });
+});
+
+describe('closed positions: result with dividends, performance, holding period', () => {
+    it('adds dividends to the realized gain and divides by what was bought', () => {
+        const p = computePosition([
+            t('buy', '2026-01-10', 100_000, 10), t('dividend', '2026-03-01', 2_000, null), t('sell', '2026-09-15', 105_000, 10),
+        ]);
+        expect(p).toMatchObject({ quantity: 0, realizedPnL: 5_000, dividends: 2_000, invested: 100_000, openedOn: '2026-01-10', closedOn: '2026-09-15' });
+        expect(realizedReturn(p)).toEqual({ result: 7_000, rate: 0.07 });
+    });
+
+    it('counts a loss softened by dividends', () => {
+        const p = computePosition([t('buy', '2026-01-10', 50_000, 5), t('dividend', '2026-02-01', 1_000, null), t('sell', '2026-04-01', 45_000, 5)]);
+        expect(realizedReturn(p)).toEqual({ result: -4_000, rate: -0.08 });
+    });
+
+    it('has no rate without a purchase, and no closing date while units are held or after reopening', () => {
+        expect(realizedReturn(computePosition([t('reward', '2026-01-10', 0, 1), t('sell', '2026-02-01', 500, 1)])).rate).toBeNull();
+        expect(computePosition([t('buy', '2026-01-10', 10_000, 1), t('sell', '2026-02-01', 6_000, 0.5)]).closedOn).toBeNull();
+        const reopened = computePosition([t('buy', '2026-01-10', 10_000, 1), t('sell', '2026-02-01', 11_000, 1), t('buy', '2026-03-01', 9_000, 1)]);
+        expect(reopened).toMatchObject({ openedOn: '2026-01-10', closedOn: null });
+    });
+
+    it('closes on the fee that takes the last units', () => {
+        expect(computePosition([t('buy', '2026-01-10', 10_000, 1), t('fee', '2026-05-02', 0, 1)]).closedOn).toBe('2026-05-02');
+    });
+
+    it('labels the holding period in calendar units', () => {
+        expect(durationLabel('2026-01-10', '2026-01-10')).toBe("moins d'un jour");
+        expect(durationLabel('2026-01-10', '2026-01-22')).toBe('12 jours');
+        expect(durationLabel('2026-01-31', '2026-02-28')).toBe('28 jours');
+        expect(durationLabel('2026-01-10', '2026-09-15')).toBe('8 mois');
+        expect(durationLabel('2025-06-10', '2026-09-15')).toBe('1 an et 3 mois');
+        expect(durationLabel('2023-09-15', '2026-09-15')).toBe('3 ans');
     });
 });
