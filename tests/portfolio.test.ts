@@ -179,3 +179,22 @@ describe('closed positions: result with dividends, performance, holding period',
         expect(durationLabel('2023-09-15', '2026-09-15')).toBe('3 ans');
     });
 });
+
+describe('income per calendar year', () => {
+    it('books each sale gain and dividend in the year it happens, at the PRU of that moment', () => {
+        const p = computePosition([
+            t('buy', '2025-03-01', 100_000, 10),
+            t('dividend', '2025-06-01', 1_500, null),
+            t('sell', '2025-11-01', 60_000, 5), // 5 units at a PRU of 100 € → +10 000
+            t('buy', '2026-01-10', 60_000, 5), // PRU becomes 110 €
+            t('sell', '2026-04-01', 50_000, 5), // 5 units at 110 € → −5 000
+            t('dividend', '2026-06-01', 2_000, null),
+        ]);
+        expect(p.yearly).toEqual({ 2025: { realized: 10_000, dividends: 1_500 }, 2026: { realized: -5_000, dividends: 2_000 } });
+        expect(p.yearly['2025']!.realized + p.yearly['2026']!.realized).toBe(p.realizedPnL);
+    });
+
+    it('books the cost lost when a fee takes the last units in that year', () => {
+        expect(computePosition([t('buy', '2025-01-10', 10_000, 1), t('fee', '2026-02-01', 0, 1)]).yearly).toEqual({ 2026: { realized: -10_000, dividends: 0 } });
+    });
+});

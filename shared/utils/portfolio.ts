@@ -76,6 +76,8 @@ export interface Position {
     openedOn: string | null;
     /** Date the holding last went down to zero; null while units are held. */
     closedOn: string | null;
+    /** Realized gain and dividends per calendar year of the sale / payment ('2026' → cents). */
+    yearly: Record<string, { realized: number; dividends: number }>;
 }
 
 /** Trades in the order they happened: by date, then by insertion (id). */
@@ -137,6 +139,8 @@ export const computePosition = (trades: Trade[]): Position => {
     let fees = 0;
     let openedOn: string | null = null;
     let closedOn: string | null = null;
+    const yearly: Position['yearly'] = {};
+    const year = (date: string) => (yearly[date.slice(0, 4)] ??= { realized: 0, dividends: 0 });
 
     for (const t of sortTrades(trades)) {
         const q = t.quantity ?? 0;
@@ -155,6 +159,7 @@ export const computePosition = (trades: Trade[]): Position => {
             cost -= soldCost;
             quantity -= q;
             realized += t.amount - soldCost;
+            year(t.date).realized += t.amount - soldCost;
         } else if (t.type === 'reward') {
             quantity += q;
             rewards += q;
@@ -164,10 +169,12 @@ export const computePosition = (trades: Trade[]): Position => {
             fees += q;
             if (quantity <= 0) {
                 realized -= cost;
+                year(t.date).realized -= cost;
                 cost = 0;
             }
         } else {
             dividends += t.amount;
+            year(t.date).dividends += t.amount;
         }
         if (removesUnits(t.type) && quantity <= 0) closedOn = t.date;
     }
@@ -176,6 +183,7 @@ export const computePosition = (trades: Trade[]): Position => {
         quantity = Math.max(0, quantity);
         cost = 0;
     }
+    for (const y of Object.values(yearly)) y.realized = Math.round(y.realized);
 
     return {
         quantity,
@@ -188,6 +196,7 @@ export const computePosition = (trades: Trade[]): Position => {
         fees,
         openedOn,
         closedOn: quantity > 0 ? null : closedOn,
+        yearly,
     };
 };
 
