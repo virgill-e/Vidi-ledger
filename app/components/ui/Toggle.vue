@@ -5,7 +5,7 @@
     :aria-checked="modelValue"
     :aria-label="label"
     :class="[
-      'relative inline-flex h-7 w-12 shrink-0 rounded-full transition-colors',
+      'relative inline-flex h-7 w-12 shrink-0 rounded-full transition-colors before:absolute before:-inset-2',
       modelValue ? 'bg-positive' : 'bg-ink/15',
     ]"
     @click="$emit('update:modelValue', !modelValue)"

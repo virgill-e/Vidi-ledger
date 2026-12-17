@@ -5,7 +5,7 @@
         <button
           type="submit"
           :disabled="amount === null || saving"
-          class="size-11 rounded-full bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/30 disabled:opacity-40"
+          class="size-11 rounded-full bg-primary text-white flex items-center justify-center active:scale-[0.96] transition-[transform,opacity] shadow-lg shadow-primary/30 disabled:opacity-40"
           aria-label="Enregistrer"
         >
           <Icon :name="saving ? 'lucide:loader-circle' : 'lucide:check'" :class="['size-6', saving && 'animate-spin']" />

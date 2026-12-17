@@ -1,19 +1,6 @@
 <template>
   <div class="flex flex-col gap-6">
-    <div class="flex p-1 bg-surface-muted rounded-2xl">
-      <button
-        v-for="m in modes"
-        :key="m.value"
-        type="button"
-        :class="[
-          'flex-1 py-2 rounded-xl text-sm font-semibold transition-all',
-          mode === m.value ? 'bg-surface text-ink shadow-sm' : 'text-ink-muted',
-        ]"
-        @click="switchMode(m.value)"
-      >
-        {{ m.label }}
-      </button>
-    </div>
+    <UiSegmented :model-value="mode" :options="modes" @update:model-value="switchMode" />
 
     <form class="flex flex-col gap-4" @submit.prevent="submit">
       <UiInput

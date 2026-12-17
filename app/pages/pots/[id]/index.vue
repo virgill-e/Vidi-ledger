@@ -34,11 +34,11 @@
           v-for="r in activeRules"
           :key="r.id"
           :to="`/recurrences/${r.id}`"
-          class="flex items-center gap-3 px-4 py-3 hover:bg-surface-muted/60"
+          class="flex items-center gap-3 px-4 py-3 hover:bg-surface-muted/60 active:bg-surface-muted"
         >
           <Icon name="lucide:repeat" class="size-6 shrink-0 text-primary" />
           <span class="grow min-w-0">
-            <span class="block truncate">{{ formatMoney(r.amount) }} · {{ FREQUENCY_LABELS[r.frequency].toLowerCase() }}</span>
+            <span class="block truncate tabular-nums">{{ formatMoney(r.amount) }} · {{ FREQUENCY_LABELS[r.frequency].toLowerCase() }}</span>
             <span class="block text-[13px] text-ink-muted truncate">
               {{ r.endDate ? `du ${formatDate(r.startDate)} au ${formatDate(r.endDate)}` : `depuis le ${formatDate(r.startDate)}` }} · {{ perDay(r) }} / jour sur ton budget
             </span>
@@ -48,7 +48,7 @@
         <NuxtLink
           v-if="!pot.archivedAt"
           :to="`/pots/${pot.id}/recurring`"
-          class="flex items-center gap-3 px-4 min-h-13 text-primary font-medium hover:bg-surface-muted/60"
+          class="flex items-center gap-3 px-4 min-h-13 text-primary font-medium hover:bg-surface-muted/60 active:bg-surface-muted"
         >
           <Icon name="lucide:plus" class="size-5" />
           {{ activeRules.length ? 'Ajouter un versement' : 'Programmer un versement' }}
@@ -60,7 +60,7 @@
       <p v-if="!movements.length" class="text-center text-ink-muted py-6">Aucun mouvement pour l'instant.</p>
       <UiGroup v-else title="Mouvements">
         <template v-for="m in movements" :key="`${m.kind}-${m.id}`">
-          <NuxtLink v-if="m.kind === 'transaction'" :to="isTrade(m.type) ? `/trades/${m.id}?from=/pots/${pot.id}` : `/transactions/${m.id}`" class="flex items-center gap-3 px-4 py-3 hover:bg-surface-muted/60">
+          <NuxtLink v-if="m.kind === 'transaction'" :to="isTrade(m.type) ? `/trades/${m.id}?from=/pots/${pot.id}` : `/transactions/${m.id}`" class="flex items-center gap-3 px-4 py-3 hover:bg-surface-muted/60 active:bg-surface-muted">
             <Icon :name="categoryOf(m.categoryId)?.icon ?? 'lucide:tag'" class="size-6 shrink-0" :style="{ color: categoryOf(m.categoryId)?.color }" />
             <span class="grow min-w-0">
               <span class="block truncate">{{ m.memo || categoryOf(m.categoryId)?.name }}</span>
@@ -68,7 +68,7 @@
             </span>
             <span :class="['tabular-nums font-medium', m.amount > 0 && 'text-positive']">{{ formatMoney(m.amount, { signed: true }) }}</span>
           </NuxtLink>
-          <NuxtLink v-else-if="m.kind === 'recurring'" :to="`/recurrences/${m.id}`" class="flex items-center gap-3 px-4 py-3 hover:bg-surface-muted/60">
+          <NuxtLink v-else-if="m.kind === 'recurring'" :to="`/recurrences/${m.id}`" class="flex items-center gap-3 px-4 py-3 hover:bg-surface-muted/60 active:bg-surface-muted">
             <Icon name="lucide:repeat" class="size-6 shrink-0 text-primary" />
             <span class="grow min-w-0">
               <span class="block truncate">{{ m.memo || 'Versement programmé' }}</span>
@@ -85,7 +85,7 @@
             <span :class="['tabular-nums font-medium', m.amount > 0 && 'text-positive']">{{ formatMoney(m.amount, { signed: true }) }}</span>
             <button
               type="button"
-              :class="['h-8 rounded-full text-[13px] font-semibold transition-colors', confirmingId === m.id ? 'px-3 bg-negative text-white' : 'w-8 text-ink-muted hover:text-negative']"
+              :class="['h-10 rounded-full text-[13px] font-semibold transition-colors', confirmingId === m.id ? 'px-3 bg-negative text-white' : 'w-10 flex items-center justify-center text-ink-muted hover:text-negative']"
               :aria-label="confirmingId === m.id ? 'Confirmer la suppression' : 'Supprimer ce transfert'"
               @click="removeTransfer(m.id)"
             >

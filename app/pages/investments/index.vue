@@ -2,7 +2,7 @@
   <div>
     <SheetHeader title="Investissements" back-to="/">
       <template #action>
-        <NuxtLink v-if="buyCategory" :to="`/invest/${buyCategory.id}`" class="size-11 rounded-full bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/30" aria-label="Nouvel achat">
+        <NuxtLink v-if="buyCategory" :to="`/invest/${buyCategory.id}`" class="size-11 rounded-full bg-primary text-white flex items-center justify-center active:scale-[0.96] transition-[transform,opacity] shadow-lg shadow-primary/30" aria-label="Nouvel achat">
           <Icon name="lucide:plus" class="size-6" />
         </NuxtLink>
       </template>
@@ -22,14 +22,14 @@
 
         <div class="bg-surface rounded-2xl p-4 flex flex-col gap-4">
             <div class="flex items-center justify-between gap-2">
-              <button type="button" class="size-9 rounded-full flex items-center justify-center hover:bg-surface-muted disabled:opacity-30" :disabled="periodIndex === 0" aria-label="Période précédente" @click="periodIndex--">
+              <button type="button" class="size-11 rounded-full flex items-center justify-center hover:bg-surface-muted active:scale-[0.96] transition-[transform,background-color] disabled:opacity-30" :disabled="periodIndex === 0" aria-label="Période précédente" @click="periodIndex--">
                 <Icon name="lucide:chevron-left" class="size-5" />
               </button>
               <div class="text-center">
                 <p class="font-semibold">Revenus {{ period === 'all' ? 'depuis le début' : period }}</p>
                 <p v-if="period === currentYear" class="text-[12px] text-ink-muted">depuis le 1er janvier</p>
               </div>
-              <button type="button" class="size-9 rounded-full flex items-center justify-center hover:bg-surface-muted disabled:opacity-30" :disabled="periodIndex === periods.length - 1" aria-label="Période suivante" @click="periodIndex++">
+              <button type="button" class="size-11 rounded-full flex items-center justify-center hover:bg-surface-muted active:scale-[0.96] transition-[transform,background-color] disabled:opacity-30" :disabled="periodIndex === periods.length - 1" aria-label="Période suivante" @click="periodIndex++">
                 <Icon name="lucide:chevron-right" class="size-5" />
               </button>
             </div>
@@ -44,7 +44,7 @@
           <p v-if="!income.rows.length" class="px-4 py-3 text-sm text-ink-muted">
             Aucune vente ni dividende {{ period === 'all' ? 'pour l\'instant' : `en ${period}` }}.
           </p>
-          <NuxtLink v-for="r in income.rows" :key="r.asset.id" :to="`/investments/${r.asset.id}`" class="flex items-center gap-3 px-4 py-3 hover:bg-surface-muted/60">
+          <NuxtLink v-for="r in income.rows" :key="r.asset.id" :to="`/investments/${r.asset.id}`" class="flex items-center gap-3 px-4 py-3 hover:bg-surface-muted/60 active:bg-surface-muted">
             <span class="grow min-w-0">
               <span class="block truncate">{{ r.asset.name }}</span>
               <span class="block text-[13px] text-ink-muted">{{ incomeDetail(r) }}</span>
@@ -54,17 +54,17 @@
         </UiGroup>
 
         <UiGroup v-if="open.length" title="Positions">
-          <NuxtLink v-for="a in open" :key="a.id" :to="`/investments/${a.id}`" class="flex items-center gap-3 px-4 py-3 hover:bg-surface-muted/60">
+          <NuxtLink v-for="a in open" :key="a.id" :to="`/investments/${a.id}`" class="flex items-center gap-3 px-4 py-3 hover:bg-surface-muted/60 active:bg-surface-muted">
             <span class="grow min-w-0">
               <span class="block truncate font-medium">{{ a.name }}<span v-if="a.ticker" class="text-ink-muted font-normal"> · {{ a.ticker }}</span></span>
-              <span class="block text-[13px] text-ink-muted truncate">{{ formatQuantity(a.position.quantity) }} part(s) · PRU {{ formatUnitPrice(a.position.averageCost!) }}</span>
+              <span class="block text-[13px] text-ink-muted truncate tabular-nums">{{ formatQuantity(a.position.quantity) }} part(s) · PRU {{ formatUnitPrice(a.position.averageCost!) }}</span>
             </span>
             <span class="tabular-nums font-semibold shrink-0">{{ formatMoney(a.position.costBasis) }}</span>
           </NuxtLink>
         </UiGroup>
 
         <UiGroup v-if="closed.length" title="Positions clôturées">
-          <NuxtLink v-for="a in closed" :key="a.id" :to="`/investments/${a.id}`" class="flex items-center gap-3 px-4 py-3 hover:bg-surface-muted/60">
+          <NuxtLink v-for="a in closed" :key="a.id" :to="`/investments/${a.id}`" class="flex items-center gap-3 px-4 py-3 hover:bg-surface-muted/60 active:bg-surface-muted">
             <span class="grow min-w-0">
               <span class="block truncate">{{ a.name }}</span>
               <span class="block text-[13px] text-ink-muted">{{ closedDetail(a) }}</span>

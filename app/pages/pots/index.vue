@@ -2,7 +2,7 @@
   <div>
     <SheetHeader title="Épargne" back-to="/">
       <template #action>
-        <NuxtLink to="/pots/new" class="size-11 rounded-full bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/30" aria-label="Nouveau pot">
+        <NuxtLink to="/pots/new" class="size-11 rounded-full bg-primary text-white flex items-center justify-center active:scale-[0.96] transition-[transform,opacity] shadow-lg shadow-primary/30" aria-label="Nouveau pot">
           <Icon name="lucide:plus" class="size-6" />
         </NuxtLink>
       </template>
@@ -21,7 +21,7 @@
       </div>
 
       <UiGroup v-else>
-        <NuxtLink v-for="p in active" :key="p.id" :to="`/pots/${p.id}`" class="flex items-center gap-3 px-4 py-3 hover:bg-surface-muted/60">
+        <NuxtLink v-for="p in active" :key="p.id" :to="`/pots/${p.id}`" class="flex items-center gap-3 px-4 py-3 hover:bg-surface-muted/60 active:bg-surface-muted">
           <span class="size-11 shrink-0 rounded-xl flex items-center justify-center" :style="{ backgroundColor: `${p.color}1a` }">
             <Icon :name="p.icon" class="size-6" :style="{ color: p.color }" />
           </span>
@@ -34,7 +34,7 @@
       </UiGroup>
 
       <UiGroup v-if="archived.length" title="Archivés">
-        <NuxtLink v-for="p in archived" :key="p.id" :to="`/pots/${p.id}`" class="flex items-center gap-3 px-4 min-h-13 text-ink-muted hover:bg-surface-muted/60">
+        <NuxtLink v-for="p in archived" :key="p.id" :to="`/pots/${p.id}`" class="flex items-center gap-3 px-4 min-h-13 text-ink-muted hover:bg-surface-muted/60 active:bg-surface-muted">
           <Icon :name="p.icon" class="size-5" />
           <span class="grow">{{ p.name }}</span>
           <Icon name="lucide:chevron-right" class="size-5" />

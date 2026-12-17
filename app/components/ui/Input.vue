@@ -9,7 +9,7 @@
       :value="modelValue"
       :placeholder="placeholder"
       v-bind="$attrs"
-      class="w-full bg-surface border border-line rounded-2xl px-4 py-3.5 text-ink text-[16px] outline-none transition-all placeholder:text-ink-muted/60 focus:border-primary focus:ring-4 focus:ring-primary/10"
+      class="w-full bg-surface border border-line rounded-2xl px-4 py-3.5 text-ink text-[16px] outline-none transition-[border-color,box-shadow] placeholder:text-ink-muted/60 focus:border-primary focus:ring-4 focus:ring-primary/10"
       @input="$emit('update:modelValue', ($event.target as HTMLInputElement).value)"
     />
   </div>

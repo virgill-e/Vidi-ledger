@@ -5,7 +5,7 @@
       <NuxtLink
         v-if="backTo"
         :to="backTo"
-        class="size-11 rounded-full bg-surface border border-line flex items-center justify-center hover:bg-surface-muted transition-colors"
+        class="size-11 rounded-full bg-surface border border-line flex items-center justify-center hover:bg-surface-muted active:scale-[0.96] transition-[transform,background-color]"
         aria-label="Retour"
       >
         <Icon name="lucide:chevron-left" class="size-6" />

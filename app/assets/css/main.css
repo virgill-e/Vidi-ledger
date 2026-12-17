@@ -19,8 +19,27 @@
   /* Amount semantics */
   --color-positive: #2fae5b;
   --color-negative: #e5484d;
+
+  /* One-shot entrances: revealed panels pop in; the budget day card only fades
+     (its position is measured while it appears, so it must not be scaled). */
+  --animate-pop-in: pop-in 160ms ease-out;
+  --animate-fade-in: fade-in 160ms ease-out;
+  @keyframes pop-in {
+    from { opacity: 0; transform: scale(0.96) translateY(4px); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+  }
 }
 
 html, body {
   @apply bg-surface-muted text-ink antialiased;
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  /* Keyboard focus only; inputs keep their own focus border (outline-none). */
+  :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 }

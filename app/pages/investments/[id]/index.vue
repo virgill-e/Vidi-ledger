@@ -52,7 +52,7 @@
           v-for="t in detail.trades"
           :key="t.id"
           :to="`/trades/${t.id}?from=/investments/${detail.asset.id}`"
-          class="flex items-center gap-3 px-4 py-3 hover:bg-surface-muted/60"
+          class="flex items-center gap-3 px-4 py-3 hover:bg-surface-muted/60 active:bg-surface-muted"
         >
           <span :class="['text-[11px] font-bold uppercase rounded-md px-1.5 py-0.5 w-24 text-center shrink-0', badgeClass(t.type)]">{{ TRADE_LABELS[t.type as TradeType] }}</span>
           <span class="grow min-w-0">

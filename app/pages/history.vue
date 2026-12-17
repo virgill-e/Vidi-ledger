@@ -11,7 +11,7 @@
             v-for="tx in day.items"
             :key="tx.id"
             :to="tx.assetId ? `/trades/${tx.id}` : `/transactions/${tx.id}`"
-            class="flex items-center gap-3 px-4 py-3 hover:bg-surface-muted/60"
+            class="flex items-center gap-3 px-4 py-3 hover:bg-surface-muted/60 active:bg-surface-muted"
           >
             <Icon :name="categoryOf(tx.categoryId)?.icon ?? 'lucide:tag'" class="size-6 shrink-0" :style="{ color: categoryOf(tx.categoryId)?.color }" />
             <span class="grow min-w-0">
@@ -40,7 +40,7 @@
             v-for="r in group.items"
             :key="r.id"
             :to="`/recurrences/${r.id}`"
-            class="flex items-center gap-3 px-4 py-3 hover:bg-surface-muted/60"
+            class="flex items-center gap-3 px-4 py-3 hover:bg-surface-muted/60 active:bg-surface-muted"
           >
             <Icon :name="ruleLook(r).icon" class="size-6 shrink-0" :style="{ color: ruleLook(r).color }" />
             <span class="grow min-w-0">

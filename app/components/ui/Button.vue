@@ -3,7 +3,7 @@
     :type="type"
     :disabled="disabled || loading"
     :class="[
-      'w-full py-3.5 px-5 rounded-2xl font-semibold text-[15px] transition-all duration-150 flex items-center justify-center gap-2 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none',
+      'w-full py-3.5 px-5 rounded-2xl font-semibold text-[15px] transition-[transform,filter,background-color,box-shadow,opacity] duration-150 ease-out flex items-center justify-center gap-2 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none',
       variantClass,
     ]"
   >

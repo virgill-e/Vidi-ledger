@@ -9,7 +9,7 @@
           type="button"
           :aria-label="`Couleur ${c}`"
           :aria-pressed="color === c"
-          :class="['size-9 rounded-full transition-transform', color === c ? 'ring-3 ring-offset-2 ring-offset-surface-muted scale-110' : '']"
+          :class="['relative size-9 rounded-full transition-transform before:absolute before:-inset-1', color === c ? 'ring-3 ring-offset-2 ring-offset-surface-muted scale-110' : '']"
           :style="{ backgroundColor: c, '--tw-ring-color': c }"
           @click="color = c"
         />

@@ -27,7 +27,7 @@
           v-for="c in archived"
           :key="c.id"
           :to="`/settings/categories/${c.id}`"
-          class="flex items-center gap-3 px-4 min-h-13 text-ink-muted hover:bg-surface-muted/60"
+          class="flex items-center gap-3 px-4 min-h-13 text-ink-muted hover:bg-surface-muted/60 active:bg-surface-muted"
         >
           <Icon :name="c.icon" class="size-5" />
           <span class="grow">{{ c.name }}</span>

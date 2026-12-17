@@ -9,7 +9,7 @@
           v-for="u in users"
           :key="u.id"
           :to="u.isAdmin ? undefined : `/admin/users/${u.id}`"
-          :class="['flex items-center gap-3 px-4 py-3', !u.isAdmin && 'hover:bg-surface-muted/60']"
+          :class="['flex items-center gap-3 px-4 py-3', !u.isAdmin && 'hover:bg-surface-muted/60 active:bg-surface-muted']"
         >
           <span class="grow min-w-0">
             <span class="flex items-center gap-2">

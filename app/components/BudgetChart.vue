@@ -16,19 +16,19 @@
       v-for="(p, i) in points"
       :key="p.day.date"
       type="button"
-      class="absolute -translate-x-1/2 -translate-y-1/2 focus:outline-none"
+      class="group absolute -translate-x-1/2 -translate-y-1/2 rounded-[20px] focus-visible:outline-white"
       :class="selected === i ? 'z-20' : 'z-10'"
       :style="position(p, i)"
       :aria-expanded="selected === i"
       :aria-label="`${label(p.day.date)} : ${formatMoney(p.day.available)}`"
       @click="selected = selected === i ? null : i"
     >
-      <span v-if="selected !== i" class="block bg-white rounded-[20px] px-5 py-2 text-center shadow-lg shadow-black/10 min-w-32">
+      <span v-if="selected !== i" class="block bg-white rounded-[20px] px-5 py-2 text-center shadow-lg shadow-black/10 min-w-32 transition-transform group-active:scale-[0.96]">
         <span class="block text-[13px] font-medium text-ink-muted">{{ label(p.day.date) }}</span>
         <span :class="['block text-lg font-bold tabular-nums', p.day.available < 0 ? 'text-negative' : 'text-primary']">{{ formatMoney(p.day.available) }}</span>
       </span>
 
-      <span v-else data-card class="flex flex-col items-center bg-white rounded-2xl px-5 py-3 shadow-xl shadow-black/15 min-w-40 text-center">
+      <span v-else data-card class="animate-fade-in motion-reduce:animate-none flex flex-col items-center bg-white rounded-2xl px-5 py-3 shadow-xl shadow-black/15 min-w-40 text-center">
         <span class="text-[12px] font-semibold text-white bg-primary rounded-full px-2.5 py-0.5 mb-2">{{ label(p.day.date) }}</span>
         <span class="text-[13px] font-semibold text-ink-muted">Excédent</span>
         <span :class="['text-lg font-bold tabular-nums', p.day.carry < 0 ? 'text-negative' : 'text-positive']">{{ formatMoney(p.day.carry) }}</span>

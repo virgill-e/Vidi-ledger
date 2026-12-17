@@ -15,7 +15,7 @@
     <button
       v-if="modelValue"
       type="button"
-      class="absolute right-3 size-7 rounded-full bg-ink/40 text-white flex items-center justify-center"
+      class="absolute right-3 size-7 rounded-full bg-ink/40 text-white flex items-center justify-center before:absolute before:-inset-2 active:scale-90 transition-transform"
       aria-label="Effacer le montant"
       @click="$emit('update:modelValue', ''); input?.focus()"
     >

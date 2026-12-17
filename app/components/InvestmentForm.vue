@@ -5,7 +5,7 @@
         <button
           type="submit"
           :disabled="!canSubmit || saving"
-          class="size-11 rounded-full bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/30 disabled:opacity-40"
+          class="size-11 rounded-full bg-primary text-white flex items-center justify-center active:scale-[0.96] transition-[transform,opacity] shadow-lg shadow-primary/30 disabled:opacity-40"
           aria-label="Valider"
         >
           <Icon :name="saving ? 'lucide:loader-circle' : 'lucide:check'" :class="['size-6', saving && 'animate-spin']" />
@@ -30,7 +30,7 @@
         <datalist id="asset-names">
           <option v-for="a in assets" :key="a.id" :value="a.name" />
         </datalist>
-        <p v-if="selectedAsset" class="text-[13px] text-ink-muted px-1">
+        <p v-if="selectedAsset" class="text-[13px] text-ink-muted px-1 tabular-nums">
           {{ formatQuantity(selectedAsset.position.quantity) }} part(s) détenue(s)<template v-if="selectedAsset.position.averageCost !== null"> · PRU {{ formatUnitPrice(selectedAsset.position.averageCost) }}</template>
         </p>
         <p v-else-if="assetName.trim()" class="text-[13px] text-primary px-1">Nouvel actif</p>

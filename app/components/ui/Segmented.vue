@@ -7,7 +7,7 @@
       role="tab"
       :aria-selected="modelValue === option.value"
       :class="[
-        'flex-1 py-1.5 rounded-lg text-sm font-semibold transition-all',
+        'flex-1 py-2 rounded-lg text-sm font-semibold transition-[background-color,color,box-shadow] duration-150',
         modelValue === option.value ? 'bg-surface text-ink shadow-sm' : 'text-ink-muted',
       ]"
       @click="$emit('update:modelValue', option.value)"
